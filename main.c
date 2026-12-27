@@ -47,7 +47,7 @@ static void controller_found(u32 id){
 	c->number = count++;
 	c->next = controllers;
 	controllers = c;
-	if(!devmgr_dev_get_info(id, devmgr_mem, 0) || !devmgr_dev_get_info(id, devmgr_cust, PCI_BAR1) || !devmgr_dev_get_info(id, devmgr_irq, 0)){
+	if(!devmgr_dev_get_info(id, devmgr_mem, 0) || !devmgr_dev_get_info(id, devmgr_cust, PCI_BAR1) || !devmgr_dev_get_info(id, devmgr_irq, DEVMGR_IRQ_MESSAGE)){
 		printf("XHCI: couldn't ask devmgr about a controller\n");
 		c->failed = true;
 	}
@@ -72,7 +72,7 @@ static void got_info(const devmgr_device_get_info *ddgi){
 			break;
 		case devmgr_irq:
 			c->irq = value;
-			if(c->base == 0 || c->size < PAGE || c->is_high || value == 0 || value > 15){
+			if(c->base == 0 || c->size < PAGE || c->is_high || value == 0){
 				printf("XHCI: can't use controller %u (registers at 0x%x%s, IRQ %u)\n", (unsigned)c->number,
 					(unsigned)c->base, c->is_high ? " and above 4 GB" : "", (unsigned)value);
 				c->failed = true;
