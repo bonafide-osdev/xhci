@@ -186,6 +186,7 @@ static bool start(struct controller *c){
 		printf("XHCI: FAILURE resetting controller %u\n", (unsigned)c->number);
 		return false;
 	}
+	devmgr_dev_was_reset(c->device);
 	if(!give_memory(c)){
 		printf("XHCI: no memory for controller %u\n", (unsigned)c->number);
 		return false;
