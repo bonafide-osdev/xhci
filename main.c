@@ -1,7 +1,7 @@
 //              ---- main.c ----
 // this source code (making up part of the xhci driver)
-// is copyright 2008 ScottNZ LTD, ALL RIGHTS RESERVED
-// this code is covered by the BGL (BFOS Global License)
+// is copyright 2026 Scott Parlane
+// SPDX-License-Identifier: GPL-3.0-only
 
 // USB, on controllers that have xHCI (which is all of the newer ones). This is the bus's driver: it finds devices, and
 // tells devmgr. Hubs are its own. The other devices have drivers, which it does transfers for (see usb/usb.h)

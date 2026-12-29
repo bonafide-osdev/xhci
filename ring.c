@@ -1,7 +1,7 @@
 //              ---- ring.c ----
 // this source code (making up part of the xhci driver)
-// is copyright 2008 ScottNZ LTD, ALL RIGHTS RESERVED
-// this code is covered by the BGL (BFOS Global License)
+// is copyright 2026 Scott Parlane
+// SPDX-License-Identifier: GPL-3.0-only
 
 // Rings: we add what the controller should do to one, and it adds what's happened to another. Neither has to wait for
 // the other, as each entry says whose it is
